@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090d17"><title>ABILITY ROULETTE</title><link rel="stylesheet" href="style.css"><script src="phaser.min.js"></script></head>
+<body><main class="shell">
+<header class="header"><div class="brand"><span class="logo">✦</span> ABILITY <b>ROULETTE</b></div><button id="sound" class="quiet" type="button" aria-label="効果音を切り替え">SOUND ON</button></header>
+<section id="build" class="panel">
+ <div class="section-head"><div><p class="eyebrow">CHARACTER FORGE</p><h1>運命を決めろ。</h1></div><div id="progress" class="counter">0<span>/6</span></div></div>
+ <div class="draft-grid">
+  <div class="machine">
+    <div class="reel-label" id="reelLabel">HP</div>
+    <div class="reel" id="reel"><span id="reelValue">??</span></div>
+    <div class="reel-detail" id="reelDetail">最大体力を決定</div>
+    <button id="spin" class="primary" type="button">HP スロットを回す <span>↻</span></button>
+  </div>
+  <div id="stats" class="stats" aria-label="ステータス"></div>
+ </div>
+ <p id="buildHint" class="hint">基礎能力5項目を決めた後、最後に異能力を引く。</p>
+ <div id="preview" class="preview hidden">
+   <div class="preview-title"><div><span class="eyebrow">MATCH FOUND</span><h2>対戦相手</h2></div><span class="opponent-chip">CPU</span></div>
+   <div id="comparison"></div>
+   <div class="ability-compare"><div><small>YOUR ABILITY</small><b id="yourPower"></b></div><div><small>ENEMY ABILITY</small><b id="enemyPower"></b></div></div>
+   <button id="fight" class="primary" type="button">バトル開始 <span>→</span></button>
+ </div>
+</section>
+<section id="battle" class="hidden">
+ <div class="battle-hud"><div class="fighter-hud"><span class="player-label">YOU</span><strong id="yourHP">100/100</strong><div class="hp-track"><div id="yourBar"></div></div><small id="yourStatus">READY</small></div><div class="timer"><span>ROUND</span><b id="clock">45</b></div><div class="fighter-hud enemy"><span>CPU</span><strong id="enemyHP">100/100</strong><div class="hp-track"><div id="enemyBar"></div></div><small id="enemyStatus">READY</small></div></div>
+ <div class="arena" id="arena"><div id="phaser"></div><div class="cast-notices" aria-live="polite"><div id="yourCast" class="cast-notice hidden"><small>YOU · 異能力発動</small><strong></strong></div><div id="enemyCast" class="cast-notice hidden"><small>CPU · 異能力発動</small><strong></strong></div></div><div id="callout" class="callout hidden"></div><div id="result" class="result hidden"><p id="resultType" class="eyebrow"></p><h2 id="resultTitle"></h2><p id="resultReason"></p><button id="rematch" class="primary" type="button">同じ能力でもう一戦 <span>↻</span></button><button id="newBuild" class="quiet" type="button">新しいキャラを生成</button></div></div>
+ <div class="ability-card"><div class="ability-icon" id="powerIcon">✦</div><div class="ability-text"><div class="ability-label"><small>YOUR ABILITY</small><b id="remaining">残り 1 / 1</b></div><h3 id="abilityName">—</h3><p id="abilityDesc"></p></div></div>
+ <button class="primary activate" id="activate" type="button">異能力発動 <span>SPACE</span></button><p class="hint" id="battleHint" aria-live="polite">移動・通常攻撃はAIが操作。異能力は一戦につき1回！</p>
+ <div id="events" class="events" aria-label="戦闘ログ"></div>
+</section>
+<footer>無料のCPU対戦ゲーム / 操作：異能力ボタン・Space<br><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">アクセス解析について（Cloudflare）</a></footer>
+</main><script src="game.js"></script><!-- Cloudflare Web Analytics: only runs on the published GitHub Pages host. -->
+<script>
+if (location.protocol === 'https:' && location.hostname === 'tetsutaroc-sys.github.io') {
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.setAttribute('data-cf-beacon', '{"token":"3f8723db30ca409c949982d66fe9c11c"}');
+  document.body.appendChild(beacon);
+}
+</script><!-- End Cloudflare Web Analytics --></body></html>
